@@ -1,0 +1,4 @@
+1d7fed8beecd5889dc7ff14cf9f42d6d38f37c3066c13c6c2a5f4e91847e0ccf  Windows/Sunshine-Windows-AMD64-installer.msi
+a871f6190365386ef3ac5722a016d4da015ee1555631ec257f6e5dc3f4a45fe0  Android/app-nonRoot-release.apk
+de7e58c3c3fbda418580a9048a5d4e12edebf57990ac2c2aa44ddc78f3109463  Android/tailscale-android-universal-1.106.7.apk
+9b7bef47bc3b6eb717118fc591413321eb0737c59b801c5347ec71dd25cab38b  Windows/tailscale-setup-1.106.6-amd64.msi

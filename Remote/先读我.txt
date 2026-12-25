@@ -1,0 +1,36 @@
+﻿大肥鱼 · 三软件整合包　/　快速开始
+① 在 Windows 11 x64 电脑上完整解压，先阅读软件许可和条款。双击 INSTALL.cmd。四个文件校验通过后，按 Y 打开对应安装向导，按 N 跳过已装软件。程序不会自动登录或改路由器。Windows 需要确认安装，若签名不能通过请检查系统证书、更新与联网，不要跳过系统安全警告。
+② Android 文件夹会打开。把 tailscale 开头的 APK 和 app-nonRoot-release.apk（Moonlight）用数据线传到手机，逐个点开安装。若某个应用已装好，优先使用现有版本。不要为了换包卸载已有的 Tailscale。仅想校验可运行 VERIFY.cmd。
+③ 两端打开 Tailscale 并登录同一私人网络。电脑运行 START.cmd，按页面指引完成配对。START.cmd 需要 Node.js；INSTALL.cmd 和四个安装文件不依赖 Node.js。没有 Node.js 也可以按照下方文字手动配对。
+④ 安装文件已经在包内。签名检查、账号登录、跨网使用可能需要互联网。远程控制的方向是手机操作自己的 Windows 电脑。本包和大肥鱼 2.5 陪伴应用相互独立。
+
+大肥鱼 · 跨网远程桌面助手 1.1　|　安卓手机操作 Windows 11 x64 电脑
+
+先在电脑旁完成一次配对。手机装 Moonlight，电脑装 Sunshine，两端运行 Tailscale。串流由这三款软件提供。此工具负责引导、下载校验、展示电脑地址及检查连接。它不替换大肥鱼陪伴 APK，不修改 2.5 配置，不用开手机的屏幕共享。使用 Moonlight 时建议先暂停 2.5 手机屏幕采样，避免把电脑上的私人画面回传给视觉模型。
+
+一、电脑
+• 完整解压到个人目录，双击 START.cmd。无需以管理员身份运行向导。需要 Node.js 20 以上，建议 22/24 LTS。若缺少，先从 https://nodejs.org/en/download 安装，然后重新打开。
+• 在已有 Tailscale 里确认登录。未安装请用 https://tailscale.com/download/windows 。向导通过标准位置 Program Files 下的 Tailscale 客户端读取状态。如果自定义安装导致无法检测，可在电脑 Tailscale 菜单自行复制 100.x.x.x 地址。
+• 已安装 Sunshine 则跳过，否则使用 INSTALL.cmd 安装，在 Windows 提示时确认。默认端口没有响应时，检查安装是否完成、Sunshine 服务是否运行，再点重新检测。安装包可能添加 Windows 防火墙规则，请核对其访问范围。不要关闭防火墙、不要设置公网端口映射、不要开 UPnP 或 Funnel。仅授权自己的设备进入私人网络。若不需要其他设备管理 Sunshine，可把管理界面访问范围限制到本机（origin_web_ui_allowed = pc）。
+• 用本机浏览器打开 https://localhost:47990/ 创建单独的强密码。Sunshine 默认使用自签名证书。如果浏览器提示证书问题，先核对自己已从官方安装程序启动 Sunshine，且当前页面确实为上述本机地址。不要对其他网址关闭证书检查。向导不会接收 Sunshine 管理密码或配对码。
+
+二、手机与配对
+• 两个二维码分别指向安卓 Tailscale 官方页面和 Moonlight 的官方非 Root APK。也可以使用 Google Play。若手机不方便下载，直接将 Android 文件夹里的两个 APK 用数据线传到手机。不需要 Root、无障碍服务或 USB 调试。
+• 手机 Tailscale 授权 VPN 连接，登录与电脑相同的私人网络。若已有其他 VPN，可能需要切换。确认手机和电脑显示在线。首次配对可在家里同一 Wi-Fi 下完成，仍需使用顶部的 Tailscale 地址添加电脑。
+• 打开手机 Moonlight，点 ＋，只填向导顶部的电脑地址。不要填手机的地址、网页链接、端口、2.5 配对地址或预览的示例 IP。点电脑图标，在电脑 Sunshine 后台 PIN 页面输入此刻手机显示的数字。只确认自己发起的请求。
+• 点 Desktop（桌面）。触控板模式下滑动移动鼠标、单指轻触左键、双指上下滑动滚动、三指轻触显示键盘。直接触摸模式下长按为右键。先试操作记事本，别在不稳定连接中操作付款或删除。
+
+三、出门前实测
+1. 电脑保持开盖、接电、显示器可用且不休眠，已登录自己的桌面。手机结束首次串流，关 Wi-Fi，打开 4G/5G 并保持 Tailscale 在线。移动串流消耗流量，4 Mbps 每小时约 1.8 GB，另有网络开销。
+2. 在电脑向导点重新检测，再选择自己的安卓手机并检测直连。该测试仅使用 tailscale ping 检查选中的 Android 设备。中继或超时请尝试更换网络或检查 Tailscale 访问规则，不要通过开放公网端口解决。部分运营商网络无法稳定直连。
+3. 在移动网络下重新点 Moonlight 的 Desktop，确认能看到桌面，在记事本打字并移动窗口。成功后才算该网络下的端到端验收通过。先试 720p、30 帧、4 Mbps。若黑屏，检查显示器、Sunshine 日志与编码器。不保证锁屏、睡眠、开机登录前或显卡切换时仍可操作。
+4. 要断开，先在 Moonlight 结束会话。若不再使用，在 Sunshine 后台解除配对或停止 Sunshine 服务。关闭这个助手仅会关闭本地向导。手机遗失时同时从 Tailscale 移除该设备。电脑屏幕可能同步显示你的操作。
+
+四、软件来源与范围
+向导只监听本机回环端口，不要分享地址。安装包内含从官方获取的原始安装文件，未修改或重签名。二维码和发布页仅作备用。文件版本、大小、SHA-256 与原始网址见 packages.json。仅供你在自己的设备使用，不要公开转发此包。
+Sunshine  https://github.com/SunshineStream/Sunshine/releases/tag/v2026.914.233613
+Moonlight  https://github.com/moonlight-stream/moonlight-android/releases/tag/v12.2
+Tailscale  https://pkgs.tailscale.com/stable/
+使用 Tailscale 前请查看 https://tailscale.com/terms 。独立安卓 APK 需要手动检查更新。
+官方指南  https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide
+本地自测命令 node test.js。已核对 SHA-256 和安装包签名，电脑端、手机端的连接状态和 UI 使用模拟数据测试，未访问你的设备或实测跨网连接。

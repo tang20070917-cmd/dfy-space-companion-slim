@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>大肥鱼 · 回家守护</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;padding:0 16px;max-width:860px;color:#143941;background:#eef4f1;font:16px/1.7 system-ui}section{background:white;padding:18px;margin:14px 0;border-radius:15px}h1,h2,p{margin:5px 0 12px}h2{font-size:19px}small{color:#506769}button,input{font:inherit;padding:8px 13px;margin:5px 2px;border-radius:9px;border:1px solid #a5c6be;max-width:100%}button{background:#056457;color:white;cursor:pointer}button:hover{background:#084641}.danger{background:#994022}img{max-width:100%}#base,pre{overflow-wrap:anywhere;white-space:pre-wrap;font:14px/1.65 monospace}#msg{position:sticky;top:5px;background:#ffebb5;color:#533c1f;padding:0 10px}figure{display:inline-grid;width:210px;margin:0 10px}label{display:block}input:not([type=checkbox]){width:300px}summary{cursor:pointer;font-weight:bold}
+</style>
+<h1>大肥鱼 · 回家守护</h1><div id=msg></div>
+<section id=buddy style="background:linear-gradient(115deg,#182750,#5158b3);color:white"><h2>大肥鱼 · 手机陪伴</h2><p id=buddytext>连接手机后，开启主动说话</p><details><summary>连接我的安卓手机</summary><p>仅在自己的手机上复制配对地址，粘贴到大肥鱼陪伴。先配对再开启共享。配对地址请保密。</p><button id=copycode>复制配对地址</button><button id=unpair class=danger hidden>更换连接码</button></details></section>
+<section><h2 id=statusline>正在连接…</h2><div id=detail></div><p id=trip></p>
+<button data-op=safe>我平安，停止本轮提醒</button><button data-op=pause class=danger>暂停接收与守护</button>
+<p>预计到家时间（按当前设备时区）</p><input id=due type=datetime-local><button data-op=arm>开启本次守护</button>
+<small>设家后可用。晚归 15 分钟或有效定位中断 10 分钟后提醒。无渠道时仅本机提醒。只在本页报平安或识别到家后停止，聊天回复不会自动同步。</small></section>
+<main hidden id=pc><p><a href="space/">返回大肥鱼 · 共生空间</a></p><section style="background:#223263;color:white"><a href="relations" style="color:white;font-size:20px;font-weight:bold;text-decoration:none">关系手册　→</a><p>查看互动趋势，编辑关系和守护名单</p></section><strong id=mode></strong>
+<section><h2>我的位置与近 24 小时轨迹</h2><p id=device></p><a href="delayed" id=older target=_blank></a><div id=track></div><button data-op=home>将手机当前位置设为家</button><button data-op=resume>恢复接收</button><button id=show>高德轨迹图</button>
+<button id=trail>查看离线轨迹</button><div id=caption></div><canvas id=chart hidden width=760 height=350 style="max-width:100%;background:#eef4f1"></canvas><p id=guess></p><button id=viewguess>查看候选地点</button><button data-op=guess>确认候选为家</button><p id=mapinfo></p><img id=map hidden alt="高德地图"><br><small>轨迹图抽样连线，A 表示最后一条记录。图打开时每分钟刷新。需要在下方设置高德 Key。</small></section>
+<section><details open id=pair><summary>手机配对 · 两个地址都要保密</summary><p>大肥鱼 3.1 里打开「定位共享」，粘贴第一个码的地址。也兼容 OwnTracks，二选一。第二个码用浏览器打开，收藏为报平安页面。</p><div id=base></div><figure><img id=code1><figcaption>① 仅定位上报 URL</figcaption></figure><figure><img id=code2><figcaption>② 手机报平安页</figcaption></figure></details></section>
+<section><details><summary>设置地图与本人通知</summary><p id=config></p>
+<p>留空保留原值，输入 - 删除对应值。密钥只在本机填写。保存会取消正在进行的守护，请重新设定。</p>
+<form id=f autocomplete=off>
+<label>高德 Web 服务 Key <input type=password name=key></label>
+<small>填写即允许向高德传坐标查询附近街道和轨迹图，不填仅本地判断。</small>
+<label>收件人（仅你自己的 QQ）<input name=qq></label>
+<label>本机 NapCat HTTP 端口 <input name=port></label>
+<label>访问令牌 <input name=token type=password></label>
+<label>本人微信 PushPlus Token <input name=wx type=password></label>
+<label>抖音本人专用桥接端口 <input name=dy></label>
+<label>抖音桥接令牌 <input name=dyToken type=password></label>
+<label>确认离家后自动开启守护，预计几小时内回家 <input name=hours placeholder="1～48 小时，默认不开启"></label>
+<label><input type=checkbox name=events>到家、离家及移动时也通知本人（首选通道）</label>
+<label><input type=checkbox name=mcp>允许独立私人会话读取状态和街道，禁止接入共享机器人</label>
+<button type=submit>保存到本机</button></form>
+<button data-k=QQ>测试 QQ</button><button data-k=微信>测试微信</button><button data-k=抖音>测试抖音</button></details></section>
+<section><h2>最近事件</h2><pre id=log></pre><button data-op=erase class=danger>清除轨迹、家庭位置与事件并暂停</button></section></main>
+<script>
+const el=id=>document.getElementById(id),put=(id,x)=>el(id).textContent=x,fmt=t=>t?new Date(t).toLocaleString('zh-CN'):'无';
+let first=true,live=false;
+async function refresh(){
+ try{
+ const s=await (await fetch('state')).json();
+ put('statusline',s.state+' · '+(s.home?'已设家':'家待确认'));
+ put('detail','最近有效采样 '+fmt(s.time)+(s.time?'，设备报告误差约 '+s.accuracy+' 米':'')+' '+(s.street||''));
+ put('trip',s.trip?'预计到家 '+fmt(s.trip.due)+'，已尝试联系 '+s.trip.sentAttempts+' 次':'未开启本次守护');
+ el('buddy').hidden=s.offline||s.serving===false;
+ el('unpair').hidden=!s.local;
+ if(s.local)put('buddytext',s.companion);
+ if(!s.local)return;
+ el('pc').hidden=false;
+ el('pair').hidden=!s.serving;
+ put('mode',s.offline?'离线模式 · 仅电脑本地计时，不接收新位置，不发送网络消息':s.serving?'':'手机接收服务已退出，请检查 Tailscale 并重启');
+ document.querySelectorAll('[data-k],#show,#viewguess').forEach(b=>b.disabled=s.offline);
+ if(first){if(s.serving){el('code1').src='gps.svg';el('code2').src='phone.svg'}first=false;for(let k of ['events','mcp'])el('f').elements[k].checked=!!s[k]}
+ const d=s.device;
+ put('device',d?((Date.now()-d.time>120000||s.paused?'当前状态未知 · 上次':'定位服务近期在线 · ')+new Date(d.time).toLocaleString()+' · '+d.net+' · 电量 '+(d.battery<0?'未知':d.battery+'%')+' · 系统定位'+(d.gps?'开':'关')):'尚未收到大肥鱼手机状态');
+ put('older',s.delayed?'另有 '+s.delayed+' 条较早补传记录，查看 JSON（接收后保留24小时）':'');
+ put('base',s.base);put('track','记录 '+s.points+' 个点。最近坐标 '+(s.last||'无')+' '+(s.mapError||''));
+ put('config','已配置通道（未保证连通） '+(s.channels.join(' → ')||'无')+' · QQ '+(s.qq||'未填')+' · HTTP '+(s.port||'未填')+' · 高德 '+(s.hasKey?'已填':'未填')+' · 自动计时 '+(s.hours?s.hours+'小时':'关'));
+ put('guess',s.guess?'候选 '+s.guess.lat.toFixed(4)+', '+s.guess.lon.toFixed(4)+'，夜间长停 '+s.guess.nights+' 晚，长停 '+s.guess.days+' 天':'暂未发现长期停留地点，可在家时手动设置。');
+ put('log',s.log.join('\n'));if(s.paused){el('chart').hidden=true;put('caption','');live=false;el('map').hidden=true}
+ }catch{put('statusline','连接中断，当前状态未知');put('detail','');put('trip','')}
+}
+async function act(a){
+ if(['erase','home','guess','test','cfg'].includes(a.op)&&!confirm(a.op==='test'?'将通过指定通道发送一条真实测试通知，确认仅发给自己？':'确认执行？设置变更可能影响现有守护。'))return;
+ try{
+ let r=await fetch('do',{method:'POST',headers:{'X-DFY':'yes'},body:JSON.stringify(a)});
+ if(!r.ok)throw Error();put('msg',a.op==='test'?'已提交，请看事件和手机':'操作完成');if(a.op==='cfg'){el('f').reset();first=true}await refresh()
+ }catch{put('msg','操作失败，请检查连接、通道、家庭位置或未来48小时内的到家时间。')}
+}
+document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>act({op:b.dataset.op,due:new Date(el('due').value).getTime()}));
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act({op:'test',k:b.dataset.k}));
+el('f').onsubmit=e=>{e.preventDefault();act({op:'cfg',...Object.fromEntries(new FormData(e.target))})};
+function show(k){live=k==='route';el('map').hidden=true;put('mapinfo','读取中…');el('map').src=k+'?'+Date.now()}
+el('map').onerror=()=>put('mapinfo','暂无地图，请检查位置、候选、暂停状态和高德 Key。');
+el('map').onload=()=>{put('mapinfo',live?'轨迹图 · 最近刷新 '+fmt(Date.now()):'家庭候选位置');el('map').hidden=false};
+el('show').onclick=()=>show('route');el('viewguess').onclick=()=>show('guess');setInterval(()=>{if(live&&!document.hidden)show('route')},60000);
+el('trail').onclick=async()=>{
+ const canvas=el('chart');canvas.hidden=true;
+ try{
+ const pts=await(await fetch('trail')).json();if(!pts.length)return put('caption','暂无可用轨迹');
+ const ctx=canvas.getContext('2d'),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y,c=Math.cos(y*Math.PI/180),scale=Math.min(720/(w*c||1e-8),310/(h||1e-8));
+ ctx.clearRect(0,0,760,350);ctx.strokeStyle='#097b75';ctx.lineWidth=2;
+ let prev;
+ for(const [lon,lat,time] of pts){
+ const a=380+(lon-x-w/2)*c*scale,b=175-(lat-y-h/2)*scale;
+ if(prev&&time-prev.time<600000){ctx.beginPath();ctx.moveTo(prev.a,prev.b);ctx.lineTo(a,b);ctx.stroke()}
+ ctx.fillStyle='#097b75';ctx.fillRect(a-1,b-1,3,3);prev={time,a,b}
+ }
+ ctx.fillStyle='#cb4d20';ctx.beginPath();ctx.arc(prev.a,prev.b,6,0,Math.PI*2);ctx.fill();
+ canvas.hidden=false;put('caption','本地轨迹快照 · 无底图，橙点为最后记录 '+fmt(prev.time)+'，中断 10 分钟不连线')
+ }catch{put('caption','本地轨迹读取失败')}
+};
+el('copycode').onclick=async()=>{try{let r=await fetch('pair');if(!r.ok)throw Error();await navigator.clipboard.writeText((await r.json()).link);put('msg','已复制，请粘贴到手机应用')}catch{put('msg','请在已连接的手机浏览器允许复制，或检查 Tailscale 服务')}};
+el('unpair').onclick=()=>{if(confirm('旧地址将失效，请同时停止手机端陪伴。'))act({op:'unpair'})};
+refresh();setInterval(refresh,10000)
+</script></html>

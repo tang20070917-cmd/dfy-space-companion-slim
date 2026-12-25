@@ -1,0 +1,14 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=referrer content=no-referrer><title>大肥鱼 · 共生空间</title><link rel=stylesheet href=style.css>
+<header><div class="row brand"><svg viewBox="0 0 50 50"><rect width="50" height="50" rx="15" fill="#5459cc"/><path fill="white" d="M5 26Q15 14 29 22Q39 25 38 15L46 11Q48 20 41 23Q38 42 19 38Q8 36 5 26"/><circle cx="16" cy="26" r="2" fill="#332d7b"/><path d="M20 16Q19 9 12 11M23 15Q24 6 31 8" stroke="#94fff0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>大肥鱼<span>共生空间</span></div><div class=row><small id=online>正在连接</small><button id=pair hidden>手机配对</button><button data-tab="设置">设置</button></div></header>
+<main><div class=layout><div><div id=stage>
+<div class=top><div><small>DAFEIYU　 /　 03</small><h1 id=room>水族馆</h1><small id=mood></small></div><div class=row><button id=day>自动昼夜</button><button id=weather>天气</button></div></div>
+<canvas id=scene></canvas><div id=fallback hidden>当前浏览器无法显示 3D 场景。其他功能仍可用。</div>
+<div class=bottom><small>拖动旋转　·　点击家具互动</small><div class=row><button id=out>−</button><button id=center>复位</button><button id=in>＋</button></div></div></div>
+<div id=rooms></div>
+<section class=event><div class=between><h2>活动记录</h2><button data-tab="设备">设备详情　→</button></div><div id=log></div></section>
+</div>
+</div>
+<nav id=nav></nav><section id=panel></section>
+<footer><span>本地空间 3.3　·　心情与活动为程序模拟</span><span id=links></span></footer></main>
+<dialog id=modal><h2>手机进入共生空间</h2><p>只用自己的手机扫码。此链接可读写日记、相册和传输文件。请勿转发。它与报平安页分开授权。</p><div id=qrarea></div><div class="row wrap"><button id=grant class=primary>生成专属二维码</button><button id=revoke>撤销手机入口</button><button id=close>关闭</button></div></dialog><div id=toast role=status hidden></div>
+<script type=module src=app.js></script></html>

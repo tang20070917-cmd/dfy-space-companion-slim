@@ -1,0 +1,21 @@
+{
+  "name": "dfy-space-companion-slim",
+  "version": "3.3.1",
+  "description": "Windows companion-space app plus optional private owner-device MCP tools for DeepSeek Harness.",
+  "files": [
+    "bridge.js",
+    "logic.js",
+    "cordis.patch.yml",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    "./bridge.js": "./bridge.js",
+    "./logic.js": "./logic.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

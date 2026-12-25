@@ -1,0 +1,21 @@
+# Local state and secrets
+DFYGuard2/
+World3/
+PrivateHarness/
+session.json
+*.dpapi
+*.key
+*.token
+*.secret
+*.log
+*.bak
+*.before-*
+backup-*/
+# Local generated desktop shell binaries and SDK cache
+desktop-shell/*.exe
+desktop-shell/*.dll
+desktop-shell/*.nupkg
+desktop-shell/*.zip
+desktop-shell/webview2-package/
+DFY-Desktop-Backend.log
+DFY-Desktop-Backend-error.log

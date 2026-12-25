@@ -1,0 +1,23 @@
+- insert:
+    - id: dfy-owner-route
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ownerroute
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js require.resolve('dfy-space-companion-slim/bridge.js')
+          - mcp
+        env:
+          LOCALAPPDATA: !!js process.env.LOCALAPPDATA
+    - id: dfy-owner-relations
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ownerrelations
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js require.resolve('dfy-space-companion-slim/bridge.js')
+          - relations-mcp
+        env:
+          LOCALAPPDATA: !!js process.env.LOCALAPPDATA

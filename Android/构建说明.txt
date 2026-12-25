@@ -1,0 +1,2 @@
+源文件是无外部 Android 库的 Java 代码。可用 Android Studio 新建空项目，命名空间和 applicationId 都设成 local.dfy.space。compileSdk 和 targetSdk 为 35，minSdk 为 33，使用 Java 8 或以上。将 AndroidManifest.xml 和 res 放入 app/src/main，将全部 java 文件放入 app/src/main/java/local.dfy.space/。删除新建项目中的示例 Activity 和多余资源。用 Android Studio 生成自己的签名 APK。
+本次用 SDK 35 的 aapt2、ECJ、D8、zipalign 和 apksigner 编译、打包和签名。测试签名私钥不在包里。不同签名不能直接覆盖安装，卸载旧 APK 将丢失手机端配对。

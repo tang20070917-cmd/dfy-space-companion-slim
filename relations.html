@@ -1,0 +1,287 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>大肥鱼 · 关系手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#172441;background:#f4f6fc;--blue:#484cc4;--line:#e6eaf4;--soft:#677392}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #dfe4f0;border-radius:10px;background:white;padding:9px 14px;min-width:0}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:550;transition:.15s}button:hover{color:#3c37c9;border-color:#999be5;background:#f5f5ff}button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #92c6ff}button:disabled{opacity:.5;cursor:default}svg{display:block}.ico{width:19px;height:19px;flex:none}.line,.between,nav button{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.wrap{flex-wrap:wrap}.muted,small{color:var(--soft);font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:1px}h2{font-size:18px}h3{font-size:15px}p{margin:7px 0}.primary{background:#5053cb;border-color:#5053cb;color:white}.primary:hover{background:#3839ad;color:white}.subtle{border:none;color:var(--blue);background:#eff0ff}.plain{border:0;background:none;padding:6px;color:var(--soft)}.red{color:#b53548}.fill{width:100%}aside{position:fixed;inset:0 auto 0 0;background:linear-gradient(165deg,#172541,#121936 75%);width:215px;padding:30px 18px;color:white;display:flex;flex-direction:column;gap:34px;overflow:auto}.brand{font-size:21px;font-weight:bold;letter-spacing:2px;padding-left:6px}.brand small{display:block;color:#a9b6dc;font:10px system-ui;letter-spacing:2.6px}.logo{width:43px;height:43px}nav button{width:100%;justify-content:flex-start;background:none;color:#bac6e3;border:0;padding:13px 17px;gap:14px;margin:5px 0;white-space:nowrap}nav button:hover{background:#243250;color:white}nav button.active{background:#5356ce;color:white}nav small{display:block;letter-spacing:2px;color:#94a3ca;font-size:11px;margin:0 0 10px 16px}.railfoot{margin-top:auto;border-top:1px solid #ffffff20;padding:18px 9px 0;color:#bcc7e2;font-size:12px}.railfoot b{color:white;font-size:14px}.light{width:8px;height:8px;display:inline-block;border-radius:50%;background:#42dfbf;box-shadow:0 0 10px #4ff4bf70}
+main{margin-left:215px;padding:26px clamp(20px,3vw,56px) 50px;max-width:1750px}header{margin:0 0 20px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#182550;border-radius:21px;color:white;padding:29px 32px;min-height:188px;display:flex;flex-direction:column;justify-content:center}.hero>svg{position:absolute;right:0;top:0;height:100%;width:100%;z-index:-1}.hero small{color:#beceff;letter-spacing:2px;font-size:11px}.hero h2{font-size:24px;margin-top:6px}.hero p{color:#d3defb;font-size:13px;max-width:52%}.hero .line{margin-top:11px}.hero button{background:#ffffff1a;border-color:#ffffff47;color:#fff;padding:6px 13px;font-size:13px}.hero button:hover{background:#ffffff38}.badge{color:#4858b7;background:#e9edff;padding:4px 10px;border-radius:8px;font-size:12px;white-space:nowrap}.ok{color:#17735f;background:#def6ef}.warn{background:#fff0dc;color:#9e5a16}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.metric,.box{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 9px #24366603}.metric{padding:17px 20px;justify-content:flex-start;gap:16px;text-align:left}.metric strong{font:bold 25px/1.15 system-ui;display:block}.tile{width:44px;height:44px;display:grid;place-items:center;border-radius:13px}.tile svg{width:23px;height:23px}.metric small{display:block;margin-bottom:2px}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:18px;align-items:start}.box{overflow:hidden;min-width:0}.pad{padding:21px 22px}.search{background:#f7f8fc;border-radius:10px;padding:0 11px;margin-top:16px;color:#828baa;gap:4px}.search input{width:100%;background:none;border:0;padding:10px 6px;color:#172441}.search select{padding:5px 6px;border:none;background:#edf0f8;color:#55627d;font-size:12px;max-width:35%}.row{border:0;border-top:1px solid #eef0f6;border-radius:0;width:100%;padding:15px 21px;text-align:left;justify-content:flex-start;gap:13px;font-weight:400}.row.on{background:#f3f4ff;box-shadow:inset 3px 0 #5a5bd6}.row b,.name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.row small{display:block;font-size:12px}.num{text-align:right;min-width:53px}.face{width:44px;height:44px;border-radius:50%;flex:none}.big{width:66px;height:66px;box-shadow:0 0 0 4px white,0 0 0 5px var(--line);margin:4px}.chart{display:flex;gap:4px;height:60px;align-items:flex-end;margin-top:12px}.bar{min-width:3px;flex:1;border-radius:4px 4px 1px 1px;background:#7779e0;position:relative}.bar:hover{background:#3431ad}.sep{border-top:1px solid var(--line);margin:18px 0}.evidence{padding:12px 14px;background:#f6f7fd;border-radius:12px;margin:12px 0 16px;line-height:1.8;color:#485777;font-size:13px;overflow-wrap:anywhere}dialog{width:min(520px,94vw);max-height:90dvh;border:0;box-shadow:0 30px 100px #121a4440;border-radius:20px;padding:24px;color:inherit}dialog::backdrop{background:#10183573;backdrop-filter:blur(4px)}dialog label{display:block;margin:13px 0;font-weight:600}label input:not([type=checkbox]),label select,textarea{display:block;width:100%;margin-top:4px;font-weight:400}input[type=checkbox]{accent-color:var(--blue)}.empty{text-align:center;color:var(--soft);padding:48px 20px}.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#182847;padding:13px 22px;border-radius:12px;color:white;z-index:10;max-width:90vw}.hint{font-size:12px;color:#6f7b97;margin-top:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f5f6fb;padding:12px;border-radius:10px}[hidden]{display:none!important}
+@media(max-width:1170px){aside{width:176px;padding:24px 12px}main{margin-left:176px;padding:22px}.metric{padding:14px;gap:9px}.grid{grid-template-columns:1.2fr 1fr}.row{gap:9px;padding:14px}.pad{padding:17px}.row .num{display:none}}
+@media(max-width:960px){aside{position:static;flex-direction:row;width:auto;align-items:center;padding:11px 16px;gap:16px;flex-wrap:wrap}.railfoot,nav small{display:none}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{padding:8px;width:auto;margin:0;gap:6px}main{margin:0;padding:18px}.brand{font-size:18px}.hero h2{font-size:21px}}
+@media(max-width:740px){.grid{display:flex;flex-direction:column}.box{width:100%}.metrics{grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.metric{padding:10px 12px}.metric strong{font-size:21px}.hero{padding:19px;height:235px;justify-content:start}.hero>svg{width:155%;height:75%;top:auto;bottom:0}.hero p{max-width:100%;text-shadow:0 2px 3px #192953}.hero h2{font-size:20px}.hero button{font-size:12px}main{padding:12px}header h1{font-size:22px}header button{font-size:13px;padding:8px}.logo{width:34px;height:34px}aside{gap:8px;padding:12px}.brand{display:flex;width:100%;gap:9px}nav{width:100%;gap:2px;justify-content:space-between}nav button{font-size:13px;padding:7px;gap:4px}nav .ico{width:16px}header{margin:3px 2px 12px}.row .num{display:block}.row{gap:8px}.row small{font-size:11px}.face{width:37px;height:37px}.big{width:54px;height:54px}.pad{padding:15px}.toast{width:90%}}
+.choices{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:6px}.choices button{padding:3px;border:2px solid transparent}.choices button.selected{border-color:#5154cb}.choices .face{width:100%;height:auto;max-width:44px}aside{min-height:100vh}
+@media(max-width:960px){aside{min-height:0}}
+@media(max-width:740px){.hero{height:284px;padding:15px}.hero>svg{height:46%;width:100%;bottom:0}.hero:after{content:'';position:absolute;inset:53% 0 0;background:linear-gradient(#182550,transparent 28%);pointer-events:none;z-index:-1}.hero p{font-size:12px;margin:3px 0}.hero .line{margin-top:7px}.hero button{padding:5px 9px}.hero small{font-size:10px}nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:7px}nav button{font-size:12px;flex-shrink:0}nav button .ico{display:none}.brand{font-size:17px}header .line{gap:5px}header h1{font-size:20px}header button{font-size:12px;padding:7px 9px}header button .ico{display:none}.metric{gap:8px}.tile{width:34px;height:34px}.metric small{font-size:12px}.row .num{display:none}}
+@media(min-width:741px) and (max-width:1150px){.hero>svg{width:100%;height:100%}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#182550 0%,#182550ae 40%,transparent 69%);pointer-events:none;z-index:-1}}
+</style>
+<aside><div class="line brand"><svg class="logo" viewBox="0 0 50 50"><rect width="50" height="50" rx="16" fill="#7474f4"/><path fill="#fff" d="M5 26Q15 14 29 22Q39 25 38 15L46 11Q48 20 41 23Q38 42 19 38Q8 36 5 26"/><circle cx="16" cy="26" r="2" fill="#332d7b"/><path d="M20 16Q19 9 12 11M23 15Q24 6 31 8" stroke="#94fff0" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div>大肥鱼<small>DAFEIYU</small></div></div><nav id="nav"></nav><div class="railfoot"><div class=line><i class=light></i><b>本地分析</b></div><p>聊天原文不写入档案</p><span>关系手册　/　2.4</span></div></aside>
+<main><header class="between wrap"><div class=line><h1 id=title>关系总览</h1><span class="badge warn" id=mode></span></div><div class=line><button id=add></button><button class=primary id=load></button></div></header>
+<div class=hero id=hero>
+<svg viewBox="0 0 1120 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id=sky x2="0.95" y2=".36"><stop stop-color="#172550"/><stop offset=".41" stop-color="#283976"/><stop offset=".82" stop-color="#665cbb"/><stop offset="1" stop-color="#ffadac"/></linearGradient>
+<linearGradient id=sea x2="0" y2="1"><stop stop-color="#af91e8"/><stop offset=".52" stop-color="#5574ce"/><stop offset="1" stop-color="#233a86"/></linearGradient>
+<linearGradient id=wh x2=".35" y2="1"><stop stop-color="#8ff5fa"/><stop offset=".52" stop-color="#429ee6"/><stop offset="1" stop-color="#344ca7"/></linearGradient>
+<linearGradient id=fade><stop stop-color="#182550"/><stop offset=".34" stop-color="#182550" stop-opacity=".9"/><stop offset=".66" stop-color="#182550" stop-opacity="0"/></linearGradient>
+<radialGradient id=glow><stop stop-color="#fffbea" stop-opacity=".85"/><stop offset="1" stop-color="#ffdcac" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H1120V220H0Z"/><circle cx="966" cy="92" r="119" fill="url(#glow)"/><circle cx="966" cy="92" r="54" fill="#fff4d7"/>
+<g id="stars"></g>
+<path d="M400 158L656 112L725 147L804 129L844 144L921 122L957 148L1043 108L1120 130V177H400" fill="#a480ce"/>
+<path d="M500 172L633 142L704 152L743 142L798 161L875 138L903 140L930 164L986 151L1036 123L1062 130L1120 93V180H500" fill="#635db3"/>
+<path fill="url(#sea)" d="M0 163H1120V220H0Z"/><g id="ripples"></g>
+<g transform="translate(658 32) rotate(-9 107 68)">
+<path d="M-15 69C-8 18 61 5 121 55Q179 98 209 34Q216 19 203 5Q226 5 228 26Q245 12 265 22Q253 36 225 39C202 108 113 145 25 103Q-15 88 -15 69" fill="url(#wh)"/>
+<path d="M-14 72Q44 115 150 91Q194 80 214 58Q146 150 21 102Q-8 88 -14 72" fill="#d6f4ff"/>
+<path d="M69 79Q109 82 133 121Q85 118 69 79" fill="#4c78ce"/>
+<path d="M-7 53Q33 6 113 52M108 72Q122 78 137 81" stroke="#aaf8ff" stroke-width="3" stroke-linecap="round" opacity=".7" fill="none"/>
+<circle cx="30" cy="66" r="5" fill="#1e3569"/><circle cx="29" cy="64" r="1.6" fill="white"/>
+<g fill="#c3fbff"><circle cx="52" cy="54" r="2"/><circle cx="59" cy="59" r="1.4"/><circle cx="65" cy="52" r="3"/><circle cx="76" cy="57" r="1.9"/><circle cx="84" cy="61" r="1"/></g></g>
+<g fill="#222f70"><path d="M985 184L1019 161L1042 156L1066 140L1120 145V184Z"/><path d="M575 220L616 180L656 179L689 195L727 203L760 220Z"/><path d="M891 220Q981 209 1033 189L1120 174V220Z"/></g>
+<g transform="translate(1046 76)"><path d="M-10 15L-234 48L-154 4Z" fill="#fff1b2" opacity=".23"/><path d="M-12 80L-6 20H6L12 80Z" fill="#fff1d8"/><path d="M-9 51H9L8 40H-8Z" fill="#f07b7f"/><path d="M-11 22V18H11V22ZM-12 9L0 -2L12 9Z" fill="#23316b"/><path d="M-6 10H6V18H-6Z" fill="#ffcf73"/><circle cy="14" r="30" fill="url(#glow)"/></g>
+<rect width="1120" height="220" fill="url(#fade)"/>
+</svg>
+<small>DAFEIYU　 /　 RELATIONSHIPS</small><h2 id=greet>那些常常想起你的人</h2><p id=lead></p><div class=line><button id=switcher></button><button id=guide>了解判断方式</button></div></div>
+<div id=sync class="line wrap hint"><button id=watch class=plain>跟随本地文件更新</button><span id=syncstate></span></div>
+<div id=metrics class=metrics></div>
+<div class=grid><section class=box><div class=pad><div class=between><h2 id=listtitle>联系人</h2><button class=plain id=sort></button></div><div class="line search"><span id=glass></span><input placeholder="搜索姓名或账号" aria-label="搜索" id=q><select id=filter aria-label="关系筛选"></select></div></div><div id=rows></div><div id=pager class="between pad"></div></section>
+<section class="box pad" id=profile></section></div>
+<div class="between wrap hint"><span id=source></span><button class="plain red" id=clear>清空本地档案</button></div>
+</main><dialog id=dlg></dialog><div class=toast hidden id=msg role=status></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const paths={"users": "<path d=\"M18 21a8 8 0 0 0-16 0\" />\n  <circle cx=\"10\" cy=\"8\" r=\"5\" />\n  <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />", "home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16.5 12\" />", "chat": "<path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z\" />\n  <path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <polyline points=\"17 8 12 3 7 8\" />\n  <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />", "add": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" />", "sort": "<path d=\"m21 16-4 4-4-4\" />\n  <path d=\"M17 20V4\" />\n  <path d=\"m3 8 4-4 4 4\" />\n  <path d=\"M7 4v16\" />", "edit": "<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\" />\n  <path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\" />", "close": "<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />", "book": "<path d=\"M12 7v14\" />\n  <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "list": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" />\n  <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "fish": "<path d=\"M2 16s9-15 20-4C11 23 2 8 2 8\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />\n  <path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\" />\n  <path d=\"m18 15-2-2\" />\n  <path d=\"m15 18-2-2\" />", "orbit": "<circle cx=\"12\" cy=\"12\" r=\"3\" />\n  <circle cx=\"19\" cy=\"5\" r=\"2\" />\n  <circle cx=\"5\" cy=\"19\" r=\"2\" />\n  <path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\" />\n  <path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\" />"};
+const icon=k=>'<svg class=ico viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[k]+'</svg>';
+let seed=82;const rnd=()=>((seed=seed*16807%2147483647)/2147483647),art=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+$('stars').innerHTML=art(110,i=>'<circle cx="'+(375+rnd()*730)+'" cy="'+rnd()*148+'" r="'+(rnd()*1.25+.35)+'" fill="white" opacity="'+(rnd()*.75+.24)+'"/>')+art(10,i=>'<path transform="translate('+(540+rnd()*440)+' '+(8+rnd()*110)+')" fill="#fff" d="M0-6L1-1L5 0L1 1L0 6L-1 1L-5 0L-1-1Z"/>');
+$('ripples').innerHTML=art(112,i=>'<rect rx="1" x="'+(i%2?950+(rnd()-.5)*106:440+rnd()*660)+'" y="'+(164+rnd()*54)+'" width="'+(rnd()*30+5)+'" height="1.5" opacity="'+rnd()*.72+'" fill="'+(i%2?'#ffe5b1':'#a0ceff')+'"/>');
+const palettes=['ffbc98 f47878 a64c75 5d3763','99dfea 60b9bf 318894 15526b','c4c1ff 9391df 6262b5 363770','91c5ff 638be3 4b65ac 264075','ffe18b fda75a c67259 814451','a3e8c7 6dbd93 278475 215858','f7aebb eb85b7 b35591 5f447e','f8cb99 e29a7f b76973 674061','8cc1e1 4f8bc2 5465aa 343560','b8db89 90bd83 48876a 265357','d8b0fd 9b7ee2 6149a0 382763','81ddd8 52bcde 2a87b6 234372'];
+function face(p,big=''){
+ const n=p.art??[...p.key].reduce((a,b)=>(a*31+b.charCodeAt(0))%12,0),[a,b,c,d]=palettes[n].split(' ').map(x=>'#'+x);
+ return '<svg aria-hidden="true" class="face '+big+'" viewBox="0 0 60 60"><rect width="60" height="60" fill="'+a+'"/><circle cx="'+(n%2?19:40)+'" cy="20" r="10" fill="#fff6db"/><path fill="'+b+'" d="M0 30L17 15L34 33L45 20L60 33V60H0Z"/><path fill="'+c+'" d="M0 37Q10 '+(20+n)+' 30 36T60 28V60H0Z"/><path fill="'+d+'" d="M0 45Q20 '+(55-n)+' 36 42T60 42V60H0Z"/><g fill="'+d+'">'+art(3,i=>'<path transform="translate('+((n%2?38:13)+i*5)+' '+(41+i*2)+') scale('+(i===1?1:.62)+')" d="M0-19L-4-9H-2L-6 0H6L2-9H4Z"/>')+'</g><path d="M23 11l3 2 3-2m2-4 2 1 2-1" stroke="'+d+'" fill="none"/></svg>'
+}
+const server=location.protocol==='http:'&&location.hostname==='127.0.0.1',key='dfyRelations24',day=86400000,today=()=>Math.floor((Date.now()+28800000)/day),roles=['亲属','伴侣','好友','同事 / 同学','普通联系','待判断'],navs=[['list','关系总览'],['clock','待确认'],['shield','守护名单'],['book','使用说明']];
+let real=[],sample=[],demo=true,tab=0,chosen='',page=0,sort=0,rev=0,locked=false,busy=false,timer;
+function toast(s){$('msg').textContent=s;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,4000)}
+const make=(platform,id,name)=>({key:JSON.stringify([platform,id]),platform,id,name,days:{},role:'',allow:false,blocked:false,note:''});
+const signals=[/^(妈妈|爸爸|爸|妈|老爸|老妈|奶奶|爷爷|姥爷|姥姥|哥哥|姐姐|弟弟|妹妹|外婆|外公)([，,！!？?。\s]|$)/,/^(老公|老婆|爱人|媳妇|男朋友|女朋友)([，,！!？?。\s]|$)/,/^(发小|闺蜜|好朋友|老朋友|挚友|好兄弟)([，,！!？?。\s]|$)/,/^(同学|同事|同桌|班长)([，,！!？?。\s]|$)/];
+function summarize(p){
+ let days=0,bi=0,count=0,last=Infinity,care=0,conflict=0,scores=[0,0,0,0],chart=[],before=0;
+ for(let i=0;i<90;i++){
+ const v=p.days[today()-i]||[0,0,0,0,0,0,0,0],n=v[0]+v[1];
+ if(n)last=Math.min(last,i);
+ if(i<30){days+=+(n>0);bi+=+(v[0]>0&&v[1]>0);count+=n;chart.unshift(n);conflict+=v[7]}
+ else if(i<60)before+=+(n>0);
+ for(let j=0;j<4;j++)scores[j]+=+(v[2+j]>0);
+ care+=+(v[6]>0)
+ }
+ const hits=scores.filter(x=>x>=2),idx=scores.indexOf(Math.max(...scores));
+ let guess=hits.length===1?roles[idx]:hits.length?'待判断':bi>=8?'好友':days?'普通联系':'待判断';
+ let why=hits.length===1?'近 90 天有 '+scores[idx]+' 天，你用过与「'+guess+'」相关的称呼。':hits.length?'出现了多种不同称呼，需要你判断。':bi>=8?'近 30 天有 '+bi+' 天双方都发过消息，建议核对是否为好友。':'称呼线索不足，暂时无法判断具体关系。';
+ if(care)why+=' 有 '+care+' 天对方提到报平安、照顾或帮忙。';
+ if(conflict)why+=' 近 30 天出现过要求停止联系的措辞，请核对语境。';
+ return {...p,guess,why,days,bi,count,last,chart,before,conflict,label:p.role||guess}
+}
+function demoSet(){
+ return ['林小满','阿澈','外婆','沈星遥','许之夏','陈屿','小南','何老师','方可','陆遥','小北','江月'].map((name,i)=>{
+ let p=make(['QQ','微信','QQ','抖音'][i%4],'示例-'+(i+1),name);p.art=i;
+ p.role=['好友','', '亲属','同事 / 同学','','好友','普通联系','','','','',''][i];p.allow=[0,2].includes(i);
+ for(let j=0;j<60;j++)if(j===i||rnd()<(j<30?.88:.68)-i*.06){
+ const v=[1+Math.floor(rnd()*12),Math.floor(rnd()*14),0,0,0,0,+(rnd()<.2),0];if(i<6&&j%3===0)v[[4,4,2,5,5,4][i]]=1;p.days[today()-j]=v
+ }return p})
+}
+async function persist(next){
+ if(demo){sample=next;return true}
+ if(locked||busy){toast('档案正在使用或读取失败，请刷新页面');return false}
+ busy=true;
+ try{
+ if(server){
+ const r=await fetch('people',{method:'POST',headers:{'X-DFY':'yes'},body:JSON.stringify({rev,people:next})});
+ if(!r.ok)throw Error();rev=(await r.json()).rev
+ }else localStorage.setItem(key,JSON.stringify(next));
+ real=next;return true
+ }catch{alert('未保存。请检查空间和服务状态。如果另一窗口更新过档案，请重新加载页面。');return false}finally{busy=false}
+}
+function modal(title,html){
+ $('dlg').innerHTML='<div class=between><h2>'+title+'</h2><button class=plain id=x aria-label="关闭">'+icon('close')+'</button></div>'+html;$('x').onclick=()=>$('dlg').close();$('dlg').showModal()
+}
+function guide(){modal('大肥鱼如何判断关系', '<div class=evidence>本版在本地统计聊天活跃天数、双向互动天数、称呼与关心用语。没有调用云模型，也不会读取你的账号密码。</div><h3>建议从哪里来？</h3><p>近 90 天在至少两天的发出消息开头识别到特定称呼时，给出关系建议。多个类别同时命中则留待判断。没有明确称呼时，近 30 天至少 8 天双方都有发言，才建议核对好友关系。统计日按北京时间划分。</p><h3>哪些需要我决定？</h3><p>昵称、玩笑和工作往来都可能导致误判。你可以更正关系、添加备注、停止列入守护。人工判断优先。名单只供本人参考，不会发消息、披露位置或发布作品。</p><h3>数据在哪里？</h3><p>'+(server?'电脑用户目录 %LOCALAPPDATA%\\DFYGuard2\\people.json':'当前浏览器本地存储，移动 HTML 或清理浏览器可能导致记录不可见')+'。档案以明文保存姓名、账号、统计和你的备注，请在私人设备上使用。</p><p>每次重导同一账号的完整记录会重算并替换该账号的统计，保留手动修改。不同平台的同名账号分开处理。</p>')}
+const data=()=>demo?sample:real;
+const since=p=>p.last===Infinity?'暂无近期消息':!p.last?'今天':p.last===1?'昨天':p.last+' 天前';
+function go(t){if(t===3)return guide();tab=t;page=0;chosen='';$('q').value='';$('filter').value='';render()}
+function render(){
+ const all=data().map(summarize);
+ $('sync').hidden=demo||!real.length;
+ $('mode').textContent=demo?'示例数据':'我的档案';$('mode').className='badge '+(demo?'warn':'ok');
+ $('title').textContent=navs[tab][1];
+ $('nav').innerHTML='<small>我的空间</small>'+navs.map(([i,n],k)=>'<button data-n="'+k+'" class="'+(k===tab?'active':'')+'">'+icon(i)+n+'</button>').join('')+(server?'<button id=back>'+icon('pin')+'回家守护</button>':'');
+ $('nav').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>go(+b.dataset.n));if(server)$('back').onclick=()=>location.href='./';
+ $('greet').textContent=['那些常常想起你的人','看看这些关系是否合适','需要时，先联系谁？'][tab];
+ $('lead').textContent=demo?'这里展示虚构的聊天统计，导入你的记录后再看看。':tab===2?'只显示你亲自勾选的人，名单不会触发自动发送。':'根据最近的互动整理关系，你可以随时更正。';
+ $('switcher').textContent=demo?'进入我的档案  →':'查看示例';
+ $('source').textContent=demo?'示例中的人物和记录均为虚构，刷新后重置。':'本地档案 · 按已导入的聊天记录统计 · 近 30 天';
+ $('clear').hidden=demo||!all.length;
+ const metrics=[['users','全部联系人',all.length,'#5154ce','#eeefff',0],['chat','近 30 天活跃',all.filter(p=>p.days).length,'#128e81','#e0f7f3',4],['clock','待确认关系',all.filter(p=>!p.role&&!p.blocked).length,'#c47932','#fff1da',1],['shield','守护名单',all.filter(p=>p.allow&&!p.blocked).length,'#9053c4','#f4eaff',2]];
+ $('metrics').innerHTML=metrics.map(([i,n,num,c,b,t])=>'<button class=metric data-to="'+t+'"><span class=tile style="color:'+c+';background:'+b+'">'+icon(i)+'</span><span><small>'+n+'</small><strong>'+num+'</strong></span></button>').join('');
+ $('metrics').querySelectorAll('button').forEach(b=>b.onclick=()=>{let t=+b.dataset.to;if(t===4){go(0);$('filter').value='活跃';render()}else go(t)});
+ const q=$('q').value.toLowerCase().trim(),f=$('filter').value;
+ const people=all.filter(p=>(tab===0||tab===1&&!p.role&&!p.blocked||tab===2&&p.allow&&!p.blocked)&&(!f||(f==='活跃'?p.days:p.label===f))&&(p.name+' '+p.id+' '+p.platform).toLowerCase().includes(q)).sort((a,b)=>sort?a.last-b.last:b.days-a.days||b.bi-a.bi);
+ page=Math.min(page,Math.max(0,Math.ceil(people.length/7)-1));
+ const ps=people.slice(page*7,page*7+7),sel=ps.find(p=>p.key===chosen)||ps[0];chosen=sel?.key||'';
+ $('listtitle').textContent=['联系人','待确认','守护名单'][tab]+' · '+people.length;
+ $('sort').innerHTML=icon('sort')+(sort?'最近联系':'活跃天数');
+ $('rows').innerHTML=ps.map((p,i)=>'<button class="row '+(p===sel?'on':'')+'" data-index="'+i+'">'+face(p)+'<span class=grow><b>'+esc(p.name)+'</b><small>'+esc(p.platform)+' · '+since(p)+'</small></span><span class="badge '+(p.blocked?'warn':p.role?'ok':'')+'">'+(p.blocked?'已排除':(p.role||p.label==='待判断'?'':'可能是')+esc(p.label))+'</span><span class=num>'+p.days+' 天<small>近 30 天</small></span></button>').join('')||'<div class=empty>'+(tab===2?'选中联系人，编辑关系后勾选守护名单。':!all.length?'导入聊天记录，或手动添加联系人。':'没有匹配的联系人')+'</div>';
+ $('rows').querySelectorAll('button').forEach(b=>b.onclick=()=>{chosen=ps[b.dataset.index].key;render();if(innerWidth<=740)$('profile').scrollIntoView({block:'start'})});
+ $('pager').hidden=people.length<=7;
+ $('pager').innerHTML='<button class=plain id=prev>上一页</button><small>'+(page+1)+' / '+Math.ceil(people.length/7)+'</small><button class=plain id=next>下一页</button>';
+ $('prev').disabled=!page;$('next').disabled=(page+1)*7>=people.length;$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+ profile(sel)
+}
+function profile(p){
+ if(!p){$('profile').innerHTML='<h2>关系档案</h2><div class=empty>选择一位联系人查看互动趋势与判断依据。</div>';return}
+ $('profile').innerHTML='<div class=between><h2>关系档案</h2><span class="badge '+(p.allow?'ok':'')+'">'+(p.blocked?'已排除':p.allow?'已列入守护名单':'未列入守护名单')+'</span></div><div class="line" style="margin:18px 0;gap:15px">'+face(p,'big')+'<div class=grow><h2 class=name>'+esc(p.name)+'</h2><small class=name>'+esc(p.platform)+' · '+esc(p.id)+'</small></div></div><div class=between><h3>互动趋势</h3><small>近 30 天 · '+p.count+' 条</small></div><div class=chart>'+p.chart.map((v,i)=>'<span class=bar title="'+(29-i)+' 天前 · '+v+' 条" style="height:'+Math.max(4,100*v/Math.max(1,...p.chart))+'%;opacity:'+(v?1:.17)+'"></span>').join('')+'</div><div class="between muted"><span>29 天前</span><span>今天</span></div><p class=muted>活跃 '+p.days+' 天　双方都有发言 '+p.bi+' 天</p><div class=sep></div><div class=between><h3>关系建议 · '+p.guess+'</h3><small>'+(p.role?'已确认为 '+esc(p.role):'待核对')+'</small></div><div class=evidence>'+p.why+(p.note?'<p>我的备注 · '+esc(p.note)+'</p>':'')+'</div><button class="primary fill" id=edit>'+icon('edit')+'编辑关系与守护设置</button><p class=hint>关系建议不会自动赋予位置查看权限。</p>';
+ $('edit').onclick=()=>editor(data().find(x=>x.key===p.key))
+}
+function editor(old){
+ const p=old||make('QQ','','');
+ modal(old?'编辑关系':'添加联系人','<form id=editor><label>姓名或备注名<input required id=nm maxlength=50 value="'+esc(p.name)+'"></label><div class=line><label class=grow>平台<input id=platform required maxlength=24 value="'+esc(p.platform)+'" '+(old?'readonly':'')+'></label><label class=grow>对方账号<input id=uid required maxlength=100 value="'+esc(p.id)+'" '+(old?'readonly':'')+'></label></div><label>我的判断<select id=role><option value="">未确认</option>'+roles.slice(0,-1).map(r=>'<option '+(p.role===r?'selected':'')+'>'+r+'</option>').join('')+'</select></label><details><summary>选择风景头像</summary><div class=choices id=choices>'+art(12,i=>'<button type=button aria-label="头像 '+(i+1)+'" data-face="'+i+'">'+face({art:i})+'</button>')+'</div></details><label>重要经历或备注<textarea id=note rows=2 maxlength=600>'+esc(p.note)+'</textarea></label><label><input type=checkbox id=allow '+(p.allow?'checked':'')+'> 加入守护名单，仅作本机联系参考</label><label><input type=checkbox id=blocked '+(p.blocked?'checked':'')+'> 排除该联系人</label><div class=between><button type=button class="plain red" id=remove '+(old?'':'hidden')+'>删除档案</button><button class=primary>保存'+(demo?'到示例':'修改')+'</button></div></form>');
+ let choice=p.art;
+ const pick=()=>{$('choices').querySelectorAll('button').forEach(b=>{b.classList.toggle('selected',+b.dataset.face===choice);b.onclick=()=>{choice=+b.dataset.face;pick()}})};pick();
+ const block=()=>{if($('blocked').checked)$('allow').checked=false;$('allow').disabled=$('blocked').checked};block();$('blocked').onchange=block;
+ $('remove').onclick=async()=>{if(confirm('删除此人的本地关系档案和统计？')&&await persist(data().filter(x=>x.key!==p.key))){$('dlg').close();render()}};
+ $('editor').onsubmit=async e=>{
+ e.preventDefault();const [a,b,n]=['platform','uid','nm'].map(k=>$(k).value.trim());if(!a||!b||!n)return alert('请填写完整');
+ const v=old?{...old}:make(a,b,n);
+ if(!old&&data().some(x=>x.key===v.key))return alert('此账号已有档案');
+ Object.assign(v,{art:choice,name:n,role:$('role').value,allow:$('allow').checked,blocked:$('blocked').checked,note:$('note').value});
+ if(v.allow&&!v.role)return alert('请先确认关系，再加入名单。');
+ if(await persist([...data().filter(x=>x.key!==v.key),v])){$('dlg').close();if(!old)go(0);chosen=v.key;const arr=data().map(summarize).sort((a,b)=>sort?a.last-b.last:b.days-a.days||b.bi-a.bi);if(tab===0&&!$('q').value&&!$('filter').value)page=Math.floor(arr.findIndex(x=>x.key===v.key)/7);render();toast(demo?'已修改示例，刷新后恢复':'已保存到本地')}
+ }
+}
+function csv(text){
+ let rows=[],rec=[],word='',quote=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+ if(c==='"'){if(quote&&text[i+1]==='"'){i++;word+='"'}else quote=!quote}
+ else if(!quote&&c===','){rec.push(word);word=''}
+ else if(!quote&&c==='\n'){rec.push(word);rows.push(rec);word='';rec=[]}
+ else if(c!=='\r')word+=c}
+ if(quote)throw Error('CSV 引号未闭合');if(word||rec.length)rows.push([...rec,word]);
+ const keys=rows.shift().map(x=>x.trim());return rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]])))
+}
+function parse(text,filename){
+ text=text.replace(/^\uFEFF/,'').trim();
+ if(!text)throw Error('文件为空');
+ if(/\.csv$/i.test(filename))return csv(text);
+ if(/\.(jsonl|ndjson)$/i.test(filename))return text.split(/\n/).filter(x=>x.trim()).map(x=>JSON.parse(x));
+ const o=JSON.parse(text);return Array.isArray(o)?o:o.data?.messages||o.messages||[o]
+}
+function analyze(rows,owner,peer,alias){
+ const found=new Map(),seen=new Set();let skipped=0,valid=0;
+ if(!Array.isArray(rows)||rows.length>100000)throw Error('每次最多处理 10 万行');
+ for(const r of rows){
+ if(!r||typeof r!=='object'||r.group_id||r.message_type==='group'){skipped++;continue}
+ const one=r.message_type==='private'||(!r.contact_id&&r.sender?.user_id!=null);
+ let platform=String(r.platform||r['平台']||(one?'QQ':'')).trim(),id=String(r.contact_id??r['账号']??'').trim(),name=String(r.name||r['姓名']||'').trim(),d=String(r.direction||r['方向']||'').trim(),msg=r.text??r['内容']??r.raw_message??r.message;
+ if(one){
+ const mine=String(owner||r.self_id||''),sender=String(r.sender?.user_id??r.user_id??'');
+ if(!mine||!sender||(owner&&r.self_id&&String(r.self_id)!==owner)){skipped++;continue}
+ d=sender===mine?'out':'in';id=d==='out'?String(peer||(r.target_id&&String(r.target_id)!==mine?r.target_id:'')||''):sender;
+ if(!id||id===mine||(peer&&peer!==id)||(d==='out'&&r.target_id&&peer&&String(r.target_id)!==peer)){skipped++;continue}
+ name=alias||(d==='in'?r.sender?.nickname:'')||'';
+ }
+ const sent=['out','发出','我'].includes(d);
+ if(Array.isArray(msg))msg=msg.filter(x=>x?.type==='text').map(x=>x.data?.text).join('');
+ let ts=r.time??r['时间']??r.timestamp;
+ const time=/^\d{10,13}$/.test(String(ts))?+ts*(+ts<1e11?1000:1):Date.parse(String(ts));
+ const date=Math.floor((time+28800000)/day);
+ if(!platform||!id||id.length>100||platform.length>24||!Number.isFinite(time)||time>Date.now()+60000||date<today()-89||(!sent&&!['in','收到','对方'].includes(d))||typeof msg!=='string'||!msg.trim()){skipped++;continue}
+ const key=JSON.stringify([platform,id]),identity=JSON.stringify([key,r.message_id??[time,d,msg]]);
+ if(seen.has(identity)){skipped++;continue}seen.add(identity);
+ if(!found.has(key))found.set(key,make(platform,id,name.slice(0,50)||id));
+ const p=found.get(key);if(name&&p.name===id)p.name=name.slice(0,50);
+ const v=p.days[date]??=[0,0,0,0,0,0,0,0];v[sent?0:1]++;valid++;
+ if(sent)signals.forEach((re,j)=>{if(re.test(msg.trim()))v[2+j]=1});
+ else if(/到家了吗|报个平安|照顾好自己|需要帮忙|我去接你/.test(msg))v[6]=1;
+ if(/别再联系|不要联系|别再找我/.test(msg))v[7]=1;
+ }
+ return {found,skipped,valid}
+}
+function importBox(){
+ modal('导入我的聊天记录','<p class=muted>读取近 90 天的私聊。仅处理你选择的文件，原文不会上传到服务器。</p><label>选择 UTF-8 文件（最多 20 MB）<input id=file type=file accept=".json,.csv,.jsonl,.ndjson"></label><details><summary>格式示例与 QQ 私聊选项</summary><pre>platform,contact_id,name,time,direction,text\nQQ,10001,小林,'+new Date(Date.now()-86400000).toISOString()+',in,到家了吗</pre><p>CSV 或同名字段的 JSON 数组。in 表示收到，out 表示发出。时间用带时区的日期或 Unix 时间戳。</p><p>OneBot 私聊消息请每个文件只放一段对话，核对双方账号，避免把自己当成联系人。</p><label>本人 QQ<input id=owner></label><label>对方 QQ<input id=peer></label><label>对方备注名<input id=alias></label></details><p class=muted>请用每个账号的完整记录。同账号的新统计会覆盖旧统计，手动设置保留。其他人不变。</p><div id=preview class=evidence>选择文件后先预览，再确认保存。</div><div class=between><button id=read>分析文件</button><button id=apply class=primary disabled>确认导入</button></div>');
+ let result;
+ for(const k of ['file','owner','peer','alias'])$(k).oninput=()=>{$('apply').disabled=true;result=null;$('preview').textContent='请重新分析'};
+ $('read').onclick=async()=>{
+ const f=$('file').files[0];$('apply').disabled=true;
+ if(!f||f.size>20971520){$('preview').textContent='请先选择不超过 20 MB 的文件';return}
+ try{
+ const rows=parse(await f.text(),f.name);result=analyze(rows,...['owner','peer','alias'].map(k=>$(k).value.trim()));
+ $('preview').textContent='有效 '+result.valid+' 条，跳过 '+result.skipped+' 条，涉及 '+result.found.size+' 人。'+([...result.found.values()].slice(0,5).map(p=>p.name).join('、')||'请检查字段、日期和方向。');
+ $('apply').disabled=!result.valid
+ }catch{$('preview').textContent='无法读取文件。请检查编码、格式和条数（最多 10 万条）。'}
+ };
+ $('apply').onclick=async()=>{
+ if(!result?.valid)return;
+ const merged=new Map(real.map(p=>[p.key,p]));
+ for(const [k,p] of result.found){const prev=merged.get(k);merged.set(k,prev?{...prev,days:p.days}:p)}
+ if([...result.found.keys()].some(k=>real.some(p=>p.key===k))&&!confirm('将替换这些账号的互动统计，手动设置不变。确认继续？'))return;
+ const was=demo;demo=false;if(!await persist([...merged.values()])){demo=was;return}
+ $('dlg').close();go(0);toast('已导入 '+result.valid+' 条的统计结果')
+ }
+}
+let watcher=null,checking=false;
+function stopWatching(){
+ if(watcher)clearInterval(watcher);
+ watcher=null;$('watch').textContent='跟随本地文件更新';$('syncstate').textContent=''
+}
+$('watch').onclick=async()=>{
+ if(watcher){stopWatching();return}
+ if(!window.showOpenFilePicker)return alert('请在电脑端 Edge 或 Chrome 使用此功能，也可手动导入。');
+ if(!confirm('请选择自己维护的完整 CSV 或 JSON 聊天导出文件。打开本页面期间，每分钟检查一次。文件变动后仅重算已有账号的统计，不自动添加新账号。初次请先手动导入。'))return;
+ try{
+ const [h]=await showOpenFilePicker();let last=(await h.getFile()).lastModified;
+ $('watch').textContent='停止跟随';$('syncstate').textContent='正在跟随 '+h.name;
+ watcher=setInterval(async()=>{
+ if(checking||busy||demo||$('dlg').open)return;
+ checking=true;
+ try{
+ const f=await h.getFile();
+ if(last===f.lastModified)return;
+ if(f.size>20971520)throw Error();
+ const {found,valid}=analyze(parse(await f.text(),f.name),'','','');
+ if(!watcher||demo||busy||$('dlg').open)return;
+ if(!valid||!real.some(p=>found.has(p.key)))throw Error();
+ const next=real.map(p=>found.has(p.key)?{...p,days:found.get(p.key).days}:p);
+ if(!await persist(next))throw Error();
+ last=f.lastModified;$('syncstate').textContent='最近更新 '+new Date().toLocaleTimeString();render()
+ }catch{stopWatching();$('syncstate').textContent='更新暂停，请检查文件格式与访问权限。'}finally{checking=false}
+ },60000)
+ }catch(e){if(e.name!=='AbortError')toast('无法打开此文件，请手动导入')}
+};
+$('load').innerHTML=icon('upload')+'导入记录';$('add').innerHTML=icon('add')+'添加联系人';$('load').onclick=importBox;
+$('add').onclick=()=>{if(demo){demo=false;go(0)}editor()};
+$('guide').onclick=guide;$('switcher').onclick=()=>{stopWatching();demo=!demo;go(0)};
+$('glass').innerHTML=icon('search');$('filter').innerHTML='<option value="">全部关系</option>'+[...roles,'活跃'].map(x=>'<option>'+x+'</option>').join('');
+$('sort').onclick=()=>{sort=1-sort;page=0;render()};$('q').oninput=$('filter').onchange=()=>{page=0;chosen='';render()};
+$('clear').onclick=async()=>{if(!demo&&confirm('确认清空所有本地关系档案？位置记录不受影响。')&&await persist([])){stopWatching();go(0)}};
+(async()=>{sample=demoSet();try{
+ if(server){const r=await (await fetch('people')).json();rev=r.rev;real=r.people}else real=JSON.parse(localStorage.getItem(key)||'[]');
+ if(!Array.isArray(real))throw Error();demo=!real.length
+ }catch{locked=true;demo=true;real=[];alert('档案读取失败。为保护已有数据，本页面仅可查看示例。')}
+ render()})();
+</script><!-- Lucide v0.468.0
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+</html>

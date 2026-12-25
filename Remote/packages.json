@@ -1,0 +1,30 @@
+{
+  "Sunshine": {
+    "url": "https://github.com/SunshineStream/Sunshine/releases/download/v2026.914.233613/Sunshine-Windows-AMD64-installer.msi",
+    "name": "Sunshine-Windows-AMD64-installer.msi",
+    "sha": "1d7fed8beecd5889dc7ff14cf9f42d6d38f37c3066c13c6c2a5f4e91847e0ccf",
+    "size": 33710080,
+    "path": "Windows/Sunshine-Windows-AMD64-installer.msi"
+  },
+  "moonlight-android": {
+    "url": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk",
+    "name": "app-nonRoot-release.apk",
+    "sha": "a871f6190365386ef3ac5722a016d4da015ee1555631ec257f6e5dc3f4a45fe0",
+    "size": 11137885,
+    "path": "Android/app-nonRoot-release.apk"
+  },
+  "Tailscale-Android": {
+    "name": "tailscale-android-universal-1.106.7.apk",
+    "url": "https://pkgs.tailscale.com/stable/tailscale-android-universal-1.106.7.apk",
+    "size": 107919953,
+    "sha": "de7e58c3c3fbda418580a9048a5d4e12edebf57990ac2c2aa44ddc78f3109463",
+    "path": "Android/tailscale-android-universal-1.106.7.apk"
+  },
+  "Tailscale-Windows": {
+    "name": "tailscale-setup-1.106.6-amd64.msi",
+    "url": "https://pkgs.tailscale.com/stable/tailscale-setup-1.106.6-amd64.msi",
+    "size": 171610112,
+    "sha": "9b7bef47bc3b6eb717118fc591413321eb0737c59b801c5347ec71dd25cab38b",
+    "path": "Windows/tailscale-setup-1.106.6-amd64.msi"
+  }
+}
